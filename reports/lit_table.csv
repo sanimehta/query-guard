@@ -1,0 +1,7 @@
+title,authors,year,venue,task,signal_used,needs_gold,how_mine_differs
+"Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task","Yu et al.",2018,EMNLP,"text-to-SQL benchmark","n/a (dataset)",yes,"My data source; I study error detection, not generation"
+"Semantic Evaluation for Text-to-SQL with Distilled Test Suites","Zhong, Yu, Klein",2020,EMNLP,"evaluation of text-to-SQL","execution results over many database variants",yes,"Shows single-database execution match can mislabel queries; I audit my labels instead of building test suites"
+"Language Models (Mostly) Know What They Know","Kadavath et al.",2022,arXiv,"LM self-evaluation and calibration","model's own probability that its answer is correct",no,"Mean log-probability is one of my baselines"
+"Self-Consistency Improves Chain of Thought Reasoning in Language Models","Wang et al.",2022,"arXiv (ICLR 2023)","LLM reasoning","agreement across sampled answers",no,"Self-consistency baseline (add-on); compared with cheap features"
+"DIN-SQL: Decomposed In-Context Learning of Text-to-SQL with Self-Correction","Pourreza and Rafiei",2023,NeurIPS,"text-to-SQL generation","LLM self-correction prompting",no,"Improves generation; I measure how well wrong queries can be detected"
+"Plan-Structured Deep Neural Network Models for Query Performance Prediction","Marcus and Papaemmanouil",2019,VLDB,"query runtime prediction","query-plan structure",no,"Motivates my plan features, applied to correctness instead of runtime"
