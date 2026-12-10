@@ -89,7 +89,7 @@ python -m src.features
 python -m src.evaluate
 ```
 
-Generation takes hours on a CPU. Generation is not bit-for-bit reproducible across hardware, and LightGBM results can shift in the third decimal when row order changes, so expect numbers close to, not identical to, the table above.
+Generation takes hours on a CPU. Generation is not bit-for-bit reproducible across hardware, and LightGBM results can shift in the third decimal when row order changes, so expect numbers close to, not identical to, the table above. To skip generation, restore reports/sqlguard_dump.sql into an empty sqlguard database (psql sqlguard -f reports/sqlguard_dump.sql).
 
 ## Repository layout
 
