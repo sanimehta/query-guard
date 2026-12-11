@@ -36,7 +36,7 @@ def tpr_precision_at_fpr(y, s, target=0.10):
     i = max(np.searchsorted(fpr, target, side='right') - 1, 0)
     pred = s >= thr[i]
     prec = (pred & (y == 1)).sum() / max(pred.sum(), 1)
-    return tpr[i], prec
+    return tpr[i], prec, fpr[i]
 
 
 def bootstrap(df, scores, n_boot=1000, seed=0):
@@ -84,8 +84,7 @@ def main():
             fpr = (pred & (y == 0)).sum() / (y == 0).sum()
             prec = (pred & (y == 1)).sum() / max(pred.sum(), 1)
         else:
-            tpr, prec = tpr_precision_at_fpr(y, s)
-            fpr = 0.10
+            tpr, prec, fpr = tpr_precision_at_fpr(y, s)
         rows.append({'name': k, 'auroc': roc_auc_score(y, s), 'lo': np.percentile(a, 2.5),
                      'hi': np.percentile(a, 97.5), 'tpr': tpr, 'precision': prec, 'fpr': fpr})
     table = pd.DataFrame(rows)

@@ -113,3 +113,18 @@ Generation takes hours on a CPU. Generation is not bit-for-bit reproducible acro
 ## Related work
 
 Spider (Yu et al., 2018); test-suite evaluation (Zhong et al., 2020); DIN-SQL (Pourreza and Rafiei, 2023); language-model self-evaluation (Kadavath et al., 2022); self-consistency (Wang et al., 2022); query-plan features for runtime prediction (Marcus and Papaemmanouil, 2019). See `reports/lit_table.csv` and `reports/novelty.md`.
+
+### Supplemental post-hoc checks
+
+Run `python -m src.simple_baselines` from the repository root to reproduce the
+join-count and SQL-length baselines, database-bootstrap intervals, actual
+operating-point FPRs, schema/plan cross-tabulation and paired Tier B–A interval.
+This reads the archived PostgreSQL COPY dump and out-of-fold predictions; no
+PostgreSQL server or model regeneration is required. Results are in
+`reports/simple_baselines.csv`. The original `reports/results.csv` is retained
+as historical output (its nonbinary FPR column was nominal); `src/evaluate.py`
+now reports achieved FPR on future runs. The supplemental comparisons are
+post-hoc and do not alter the original success criterion.
+
+Revised report: `reports/Query_Guard_Revised.pdf`; ER diagram:
+`figures/er_diagram.png`.
